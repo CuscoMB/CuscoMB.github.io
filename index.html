@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cusco Moreyra - Data Analyst. Transformo datos operacionales en dashboards y reportes que impulsan decisiones. Lima, Perú.">
+    <meta name="theme-color" content="#F3EDE4">
+    <title>Cusco Moreyra · Data Analytics · Operations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #F3EDE4;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --accent: #2D5A3D;
+            --border: #E8E2D8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 3rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .lang-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .lang-toggle.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            display: inline-block;
+            background: var(--bg-secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        nav {
+            margin: 2rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .nav-number {
+            color: var(--accent);
+            font-weight: 600;
+            margin-right: 0.2rem;
+        }
+
+        /* Contact Links */
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Main sections */
+        section {
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .section-number {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        h2 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(45,90,61,0.1) 0%, rgba(45,90,61,0.05) 100%);
+            padding: 0.2rem 0.4rem;
+            border-radius: 2px;
+        }
+
+        /* Skills grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-box {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .skill-box h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .skill-box p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .exp-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .exp-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .exp-company {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-achievements {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .exp-achievements li {
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .exp-achievements li:before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Case Studies */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .case-card {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--accent);
+        }
+
+        .case-number {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-card h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-section {
+            margin-bottom: 1rem;
+        }
+
+        .case-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+        }
+
+        /* Language specific */
+        .en {
+            display: none;
+        }
+
+        .es {
+            display: block;
+        }
+
+        body.lang-en .es {
+            display: none;
+        }
+
+        body.lang-en .en {
+            display: block;
+        }
+
+        .dossier {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .dossier a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .dossier a:hover {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="header-top">
+            <div>
+                <h1><a href="#top" style="text-decoration: none; color: inherit;">Cusco Moreyra</a></h1>
+            </div>
+            <button class="lang-toggle active" data-lang="es">ES</button>
+            <button class="lang-toggle" data-lang="en">EN</button>
+        </div>
+
+        <h2 style="margin-top: 2rem;">
+            <span class="es">Data Analytics · Operations · BI</span>
+            <span class="en">Data Analytics · Operations · BI</span>
+        </h2>
+
+        <p style="font-size: 1.05rem; margin-top: 1rem;">
+            <span class="es">Transformo datos operacionales en dashboards inteligentes que impulsan decisiones.</span>
+            <span class="en">I transform operational data into intelligent dashboards that drive decisions.</span>
+        </p>
+
+        <div class="status">
+            <span class="es">Disponible para remoto</span>
+            <span class="en">Open to remote</span>
+        </div>
+
+        <div class="contact-links">
+            <a href="https://linkedin.com/in/cusco-moreyra" target="_blank">LinkedIn</a>
+            <a href="mailto:cusco.moreyra.berrios@gmail.com">Email</a>
+            <a href="tel:+51959286703">+51 959 286 703</a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about"><span class="nav-number">01</span><span class="es">Perfil</span><span class="en">About</span></a></li>
+            <li><a href="#specialties"><span class="nav-number">02</span><span class="es">Especialidades</span><span class="en">Expertise</span></a></li>
+            <li><a href="#cases"><span class="nav-number">03</span><span class="es">Casos</span><span class="en">Cases</span></a></li>
+            <li><a href="#trajectory"><span class="nav-number">04</span><span class="es">Trayectoria</span><span class="en">Experience</span></a></li>
+            <li><a href="#projects"><span class="nav-number">05</span><span class="es">Proyectos</span><span class="en">Projects</span></a></li>
+            <li><a href="#contact"><span class="nav-number">06</span><span class="es">Contacto</span><span class="en">Contact</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-title">
+            <span class="section-number">N°01</span>
+            <span>
+                <span class="es">Perfil</span>
+                <span class="en">About</span>
+            </span>
+        </div>
+
+        <h2>
+            <span class="es">Cusco <em>Moreyra</em></span>
+            <span class="en">Cusco <em>Moreyra</em></span>
+        </h2>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">1+</div>
+                <div class="stat-label"><span class="es">Años en Datos</span><span class="en">Years in Data</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5+</div>
+                <div class="stat-label"><span class="es">Dashboards</span><span class="en">Dashboards</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label"><span class="es">Empresas</span><span class="en">Companies</span></div>
+            </div>
+        </div>
+
+        <p>
+            <span class="es">Especialista en <span class="highlight">análisis de datos y automatización de reportes</span>. Con más de 1 año de experiencia transformando datos operacionales en dashboards estratégicos que equipos realmente usan. Trabajo en la intersección entre lo técnico y lo operativo: construyo sistemas de seguimiento desde cero, automatizo procesos manuales recurrentes y convierto métricas brutas en reportes que informan decisiones de negocio.</span>
+            <span class="en">Specialist in <span class="highlight">data analysis and report automation</span>. With over 1 year of experience transforming operational data into strategic dashboards teams actually use. I work at the intersection of technical and operational: I build tracking systems from scratch, automate recurring manual processes and turn raw metrics into reports that inform business decisions.</span>
+        </p>
+
+        <p>
+            <span class="es">No vengo de una carrera técnica pura. Aprendí Power BI, SQL y automatización por necesidad en roles operacionales. He entrado a posiciones sin dominar herramientas y las he hecho centrales en semanas. Bachiller en Administración y Negocios Internacionales (UPC), Certificado en Análisis de Datos (Ingenium), becario deportista con mentalidad de dueño.</span>
+            <span class="en">I don't come from a purely technical background. I learned Power BI, SQL and automation out of necessity in operational roles. I've stepped into positions without mastering tools and made them central within weeks. Bachelor in Business Administration & International Business (UPC), Data Analysis Certified (Ingenium), sports scholarship holder with owner's mindset.</span>
+        </p>
+
+        <p style="margin-top: 1.5rem;">
+            <span class="es"><strong>Stack:</strong> Excel (Avanzado) · Power BI (Intermedio) · SQL/BigQuery · Google Analytics · n8n · Python · Métodos FIFO · Modelado de datos</span>
+            <span class="en"><strong>Stack:</strong> Excel (Advanced) · Power BI (Intermediate) · SQL/BigQuery · Google Analytics · n8n · Python · FIFO Methods · Data Modeling</span>
+        </p>
+    </section>
+
+    <!-- SPECIALTIES SECTION -->
+    <section id="specialties">
+        <div class="section-title">
+            <span class="section-number">N°02</span>
+            <span>
+                <span class="es">Especialidades</span>
+                <span class="en">Expertise</span>
+            </span>
+        </div>
+
+        <h2>
+            <span class="es">Cuatro capacidades que convierten datos crudos en decisiones.</span>
+            <span class="en">Four capabilities that turn raw data into decisions.</span>
+        </h2>
+
+        <div class="skills-grid">
+            <div class="skill-box">
+                <h4><span class="es">📊 Análisis & Seguimiento</span><span class="en">📊 Analysis & Tracking</span></h4>
+                <p>
+                    <span class="es">Construcción de KPIs operacionales, análisis de tendencias, segmentación de datos y reportes ejecutivos. Seguimiento en tiempo real de métricas clave: conversión, retención, desempeño de operaciones.</span>
+                    <span class="en">Building operational KPIs, trend analysis, data segmentation and executive reports. Real-time tracking of key metrics: conversion, retention, operational performance.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">BigQuery</span>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h4><span class="es">📈 BI & Dashboards</span><span class="en">📈 BI & Dashboards</span></h4>
+                <p>
+                    <span class="es">Diseño de dashboards interactivos con seguimiento de KPIs en tiempo real. Reportes por área funcional que reemplazan consolidación manual. Visualización de datos que anticipa cuellos de botella.</span>
+                    <span class="en">Design of interactive dashboards with real-time KPI tracking. Functional area reports replacing manual consolidation. Data visualization that anticipates bottlenecks.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">Power BI</span>
+                    <span class="tech-tag">Looker</span>
+                    <span class="tech-tag">GA4</span>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h4><span class="es">⚙️ Automatización & Procesos</span><span class="en">⚙️ Automation & Workflows</span></h4>
+                <p>
+                    <span class="es">Flujos de automatización sin código, eliminación de trabajo manual recurrente, sistemas que se ejecutan solos. Desde generación automática de reportes hasta sincronización de datos entre plataformas.</span>
+                    <span class="en">No-code automation flows, eliminating recurring manual work, systems that run on their own. From automatic report generation to data sync across platforms.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">n8n</span>
+                    <span class="tech-tag">Make</span>
+                    <span class="tech-tag">Excel VBA</span>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h4><span class="es">📦 Operaciones & Logística</span><span class="en">📦 Operations & Logistics</span></h4>
+                <p>
+                    <span class="es">Gestión de procesos operacionales, control de inventario, seguimiento de reservas y manifiestos. Optimización de flujos con métodos FIFO. Trazabilidad completa de envíos y cargas.</span>
+                    <span class="en">Operational process management, inventory control, booking and manifest tracking. Flow optimization with FIFO methods. Full shipment and cargo traceability.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">FIFO</span>
+                    <span class="tech-tag">Bookings</span>
+                    <span class="tech-tag">SIGA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES SECTION -->
+    <section id="cases">
+        <div class="section-title">
+            <span class="section-number">N°03</span>
+            <span>
+                <span class="es">Casos de Estudio</span>
+                <span class="en">Case Studies</span>
+            </span>
+        </div>
+
+        <p style="margin-bottom: 2rem;">
+            <span class="es">Proyectos implementados en empresas reales. Resultados medibles y procesos documentados.</span>
+            <span class="en">Projects implemented in real companies. Measurable results and documented processes.</span>
+        </p>
+
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-number">01</div>
+                <h4><span class="es">Transporte · Logística</span><span class="en">Transportation · Logistics</span></h4>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Problema</span><span class="en">Problem</span></div>
+                    <p>
+                        <span class="es">Retrasos operativos recurrentes, inventario sin control y reportes manuales que consumían horas de trabajo administrativo.</span>
+                        <span class="en">Recurring operational delays, uncontrolled inventory and manual reports consuming administrative hours.</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Solución</span><span class="en">Solution</span></div>
+                    <p>
+                        <span class="es">Implementé método FIFO para reservas, creé dashboards en Power BI para KPIs operativos, automaticé validación de manifiestos.</span>
+                        <span class="en">Implemented FIFO method for bookings, created Power BI dashboards for operational KPIs, automated manifest validation.</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Resultados</span><span class="en">Results</span></div>
+                    <p>
+                        <span class="es"><strong>-9%</strong> retrasos · <strong>-2.4%</strong> diferencias de inventario · <strong>-5%</strong> tiempo de reportes · <strong>100%</strong> trazabilidad de manifiestos</span>
+                        <span class="en"><strong>-9%</strong> delays · <strong>-2.4%</strong> inventory gaps · <strong>-5%</strong> report time · <strong>100%</strong> manifest traceability</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-number">02</div>
+                <h4><span class="es">Sector Público · Reportería</span><span class="en">Public Sector · Reporting</span></h4>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Problema</span><span class="en">Problem</span></div>
+                    <p>
+                        <span class="es">Generación manual de reportes cada semana, consolidación de datos a mano, errores en indicadores (90%+).</span>
+                        <span class="en">Weekly manual report generation, hand-consolidated data, indicator errors (90%+).</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Solución</span><span class="en">Solution</span></div>
+                    <p>
+                        <span class="es">Automaticé generación de reportes con SQL y Excel VBA, creé dashboards en Power BI para monitoreo continuo.</span>
+                        <span class="en">Automated report generation with SQL and Excel VBA, created Power BI dashboards for continuous monitoring.</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Resultados</span><span class="en">Results</span></div>
+                    <p>
+                        <span class="es"><strong>-90.5%</strong> errores de reportes · <strong>Liberadas</strong> horas administrativas · <strong>Monitoreo</strong> continuo 24/7</span>
+                        <span class="en"><strong>-90.5%</strong> report errors · <strong>Freed</strong> administrative hours · <strong>24/7</strong> continuous monitoring</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="case-card">
+                <div class="case-number">03</div>
+                <h4><span class="es">Administración · Documentación</span><span class="en">Administration · Documentation</span></h4>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Problema</span><span class="en">Problem</span></div>
+                    <p>
+                        <span class="es">Archivos desorganizados (físicos y digitales), búsqueda de documentos tardía, sin acceso eficiente a información.</span>
+                        <span class="en">Disorganized files (physical and digital), slow document searches, no efficient information access.</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Solución</span><span class="en">Solution</span></div>
+                    <p>
+                        <span class="es">Reorganicé archivos físicos, creé base de datos en Excel con catalogación continua, implementé sistema de acceso seguro.</span>
+                        <span class="en">Reorganized physical files, created cataloging Excel database with continuous updates, implemented secure access system.</span>
+                    </p>
+                </div>
+
+                <div class="case-section">
+                    <div class="case-label"><span class="es">Resultados</span><span class="en">Results</span></div>
+                    <p>
+                        <span class="es"><strong>-100%</strong> tiempo de búsqueda · <strong>+20</strong> reuniones coordinadas · <strong>100%</strong> confidencialidad</span>
+                        <span class="en"><strong>-100%</strong> search time · <strong>+20</strong> meetings coordinated · <strong>100%</strong> confidentiality</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAJECTORY SECTION -->
+    <section id="trajectory">
+        <div class="section-title">
+            <span class="section-number">N°04</span>
+            <span>
+                <span class="es">Trayectoria</span>
+                <span class="en">Experience</span>
+            </span>
+        </div>
+
+        <div class="experience-item">
+            <div class="exp-header">
+                <div>
+                    <div class="exp-title"><span class="es">Asistente de Operaciones</span><span class="en">Operations Assistant</span></div>
+                    <div class="exp-company">Empresa de Transportes Quilla S.A.C., Lima</div>
+                </div>
+                <div class="exp-date"><span class="es">Sep 2025 – Actualidad</span><span class="en">Sep 2025 – Present</span></div>
+            </div>
+            <ul class="exp-achievements">
+                <li><span class="es">Reduje en 9% los retrasos operativos implementando método FIFO para coordinación de +10 unidades mensuales.</span><span class="en">Reduced operational delays by 9% implementing FIFO method for coordinating 10+ monthly units.</span></li>
+                <li><span class="es">Aseguré 100% de trazabilidad en +250 manifiestos mediante validación documental y bases de datos actualizadas.</span><span class="en">Ensured 100% traceability across 250+ manifests through document validation and updated databases.</span></li>
+                <li><span class="es">Disminuí en 2.4% diferencias de inventario con control continuo de insumos logísticos (AdBlue, Diesel, neumáticos).</span><span class="en">Reduced inventory gaps by 2.4% with continuous control of logistics supplies (AdBlue, Diesel, tires).</span></li>
+                <li><span class="es">Optimicé en 5% tiempo de reportes mediante dashboards Power BI para monitoreo de KPIs bajo sistema SIGA.</span><span class="en">Optimized report time by 5% through Power BI dashboards monitoring KPIs under SIGA system.</span></li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="exp-header">
+                <div>
+                    <div class="exp-title"><span class="es">Asistente Administrativo</span><span class="en">Administrative Assistant</span></div>
+                    <div class="exp-company">Qoriwayra S.R.L., Cusco</div>
+                </div>
+                <div class="exp-date"><span class="es">Ene 2022 – Mar 2022</span><span class="en">Jan 2022 – Mar 2022</span></div>
+            </div>
+            <ul class="exp-achievements">
+                <li><span class="es">Reduje 100% el tiempo de búsqueda documental reorganizando archivos con base de datos en Excel con actualización continua.</span><span class="en">Eliminated document search time by reorganizing files with continuous-update Excel database.</span></li>
+                <li><span class="es">Coordiné +20 reuniones internas y con clientes gestión de agendas ejecutivas sin conflictos.</span><span class="en">Coordinated 20+ internal and client meetings managing executive calendars without conflicts.</span></li>
+                <li><span class="es">Elaboré 70+ documentos corporativos mejorando claridad y formalidad en comunicación con stakeholders.</span><span class="en">Drafted 70+ corporate documents improving clarity and formality in stakeholder communication.</span></li>
+                <li><span class="es">Disminuí en 90.5% errores en reportes mediante automatización de registro y consolidación de datos en Excel.</span><span class="en">Reduced report errors by 90.5% through automation of data entry and Excel consolidation.</span></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3><span class="es">Educación</span><span class="en">Education</span></h3>
+            <div class="experience-item" style="border-bottom: none;">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title"><span class="es">Bachiller en Administración y Negocios Internacionales</span><span class="en">Bachelor in Business Administration & International Business</span></div>
+                        <div class="exp-company">Universidad Peruana de Ciencias Aplicadas (UPC)</div>
+                    </div>
+                    <div class="exp-date"><span class="es">Mar 2020 – Dic 2025</span><span class="en">Mar 2020 – Dec 2025</span></div>
+                </div>
+                <p>
+                    <span class="es">Becario por Deportista Calificado · Tercio superior · Campeón Nacional U21 Karate Do</span>
+                    <span class="en">Sports Scholarship · Top Third · National Champion U21 Karate Do</span>
+                </p>
+            </div>
+            <div class="experience-item" style="border-bottom: none;">
+                <div class="exp-header">
+                    <div>
+                        <div class="exp-title"><span class="es">Certificación en Análisis de Datos – Power BI</span><span class="en">Data Analysis Certification – Power BI</span></div>
+                        <div class="exp-company">Ingenium</div>
+                    </div>
+                    <div class="exp-date"><span class="es">Ene 2025 – Mar 2025</span><span class="en">Jan 2025 – Mar 2025</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="section-title">
+            <span class="section-number">N°05</span>
+            <span>
+                <span class="es">Proyectos</span>
+                <span class="en">Projects</span>
+            </span>
+        </div>
+
+        <p style="margin-bottom: 2rem;">
+            <span class="es">Proyectos personales y herramientas que desarrollo para documentar cómo funcionan estas tecnologías.</span>
+            <span class="en">Personal projects and tools I develop to document how these technologies work.</span>
+        </p>
+
+        <div class="case-grid">
+            <div class="case-card" style="border-top-color: #2D5A3D;">
+                <h4 style="margin-top: 0;"><span class="es">Dashboard de Operaciones (Template)</span><span class="en">Operations Dashboard (Template)</span></h4>
+                <p>
+                    <span class="es">Template reutilizable en Power BI para tracking de operaciones logísticas. KPIs de reservas, manifiestos, inventario y tiempos de entrega. Metodología FIFO integrada.</span>
+                    <span class="en">Reusable Power BI template for logistics operations tracking. KPIs for bookings, manifests, inventory and delivery times. Integrated FIFO methodology.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">Power BI</span>
+                    <span class="tech-tag">DAX</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="case-card" style="border-top-color: #2D5A3D;">
+                <h4 style="margin-top: 0;"><span class="es">Automatización de Reportes (n8n)</span><span class="en">Report Automation (n8n)</span></h4>
+                <p>
+                    <span class="es">Flujo en n8n que genera reportes automáticos desde SQL, consolidación de datos y envío por email semanal. Elimina trabajo manual completamente.</span>
+                    <span class="en">n8n workflow that auto-generates reports from SQL, data consolidation and weekly email delivery. Eliminates manual work entirely.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">n8n</span>
+                    <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">Automation</span>
+                </div>
+            </div>
+
+            <div class="case-card" style="border-top-color: #2D5A3D;">
+                <h4 style="margin-top: 0;"><span class="es">Sistema de Catalogación (Excel VBA)</span><span class="en">Cataloging System (Excel VBA)</span></h4>
+                <p>
+                    <span class="es">Base de datos en Excel con macros VBA para organización automática de archivos. Búsqueda rápida, auditoría de acceso, control de permisos.</span>
+                    <span class="en">Excel database with VBA macros for automatic file organization. Quick search, access audit, permission control.</span>
+                </p>
+                <div class="tech-list">
+                    <span class="tech-tag">Excel VBA</span>
+                    <span class="tech-tag">Automation</span>
+                    <span class="tech-tag">Database</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-title">
+            <span class="section-number">N°06</span>
+            <span>
+                <span class="es">Contacto</span>
+                <span class="en">Contact</span>
+            </span>
+        </div>
+
+        <h2>
+            <span class="es">Hablemos. <em>Conecta.</em></span>
+            <span class="en">Let's talk. <em>Connect.</em></span>
+        </h2>
+
+        <p>
+            <span class="es">¿Construyendo dashboards, automatizando reportes o optimizando operaciones? Escríbeme, respondo directo.</span>
+            <span class="en">Building dashboards, automating reports or optimizing operations? Reach out, I reply directly.</span>
+        </p>
+
+        <div style="margin-top: 2rem;">
+            <p><strong>Email:</strong> <a href="mailto:cusco.moreyra.berrios@gmail.com" style="color: var(--accent); text-decoration: none;">cusco.moreyra.berrios@gmail.com</a></p>
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/cusco-moreyra" target="_blank" style="color: var(--accent); text-decoration: none;">linkedin.com/in/cusco-moreyra</a></p>
+            <p><strong>Teléfono:</strong> <a href="tel:+51959286703" style="color: var(--accent); text-decoration: none;">+51 959 286 703</a></p>
+            <p><strong>Ubicación:</strong> <span class="es">Lima, Perú</span><span class="en">Lima, Peru</span></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            <span class="es">Cusco Moreyra © 2026 · Lima, Perú · Data Analytics · Operations</span>
+            <span class="en">Cusco Moreyra © 2026 · Lima, Peru · Data Analytics · Operations</span>
+        </p>
+    </footer>
+</div>
+
+<script>
+    // Language toggle
+    const langButtons = document.querySelectorAll('.lang-toggle');
+    const body = document.body;
+
+    langButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            const lang = e.target.dataset.lang;
+            body.classList.remove('lang-en', 'lang-es');
+            body.classList.add(`lang-${lang}`);
+            
+            langButtons.forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            
+            localStorage.setItem('preferredLang', lang);
+        });
+    });
+
+    // Load saved language preference
+    const savedLang = localStorage.getItem('preferredLang') || 'es';
+    const savedButton = document.querySelector(`[data-lang="${savedLang}"]`);
+    if (savedButton && savedLang !== 'es') {
+        savedButton.click();
+    }
+</script>
+</body>
+</html>
